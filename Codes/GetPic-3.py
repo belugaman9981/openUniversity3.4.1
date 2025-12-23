@@ -1,4 +1,4 @@
-import requests as req, re
+import requests as req, re, os
 
 
 url_target = 'https://www.ivsky.com/tupian/haiyangshijie/'
@@ -19,4 +19,8 @@ for url in urlArray:
     resp     = req.get(url= pic_url, headers= headers)
     html_pic = resp.text
     
-    re.findall('<h1>(.*?)</h1>', html_pic)
+    headName = re.findall('<h1>(.*?)</h1>', html_pic)
+    print(headName)
+    
+    if not os.path.exists(str(headName)):
+        os.mkdir(str(headName))
