@@ -24,3 +24,4 @@ for url in urlArray:
     
     if not os.path.exists(str(headName)):
         os.mkdir(str(headName))
+        
