@@ -1,6 +1,9 @@
 import requests as req, re
 
+
 url_target = 'https://www.ivsky.com/tupian/haiyangshijie/'
+url_server = 'https://www.ivsky.com'
+
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
@@ -10,4 +13,10 @@ html     = response.text
 urlArray = re.findall('<p><a href="(.*?)" title=".*?>" target="_blank">.*?</a></p>', html)
 
 for url in urlArray:
-    print(url)
+    
+    pic_url = url_server + url
+    print(pic_url)
+    resp     = req.get(url= pic_url, headers= headers)
+    html_pic = resp.text
+    
+    re.findall('<h1>(.*?)</h1>', html_pic)
